@@ -1,65 +1,44 @@
 # Typography
 
-## Typeface
+## Typefaces
 
-**Inter** — used everywhere, no exceptions. Replaces any earlier
-monospace/terminal font choice.
+| Role | Font | Where |
+|---|---|---|
+| Titles and headings | **Newsreader**, weight 500 (600 only for emphasis) | Page titles, article titles, banner titles |
+| Body, labels, controls | **IBM Plex Sans**, weights 400, 500, 600 | Everything else |
+| Code and measured data | **IBM Plex Mono** | Code blocks, inline code, file names, timings. Not as a "technical" costume |
 
-```css
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url(data:font/woff2;base64,...) format('woff2');
-}
-/* repeat per weight: 300, 400, 500, 600, 700, 800 */
-```
+Both families load from Google Fonts. On the site they come through `next/font`, so nothing is requested at runtime.
+For banners, the HTML links the same families and the render waits for them (`--virtual-time-budget`).
 
-Fonts are embedded as base64 `@font-face` blocks directly in the HTML source
-used to render each asset, so nothing depends on an external font request at
-render time.
+Retired on 2026-12-11: Inter, Satoshi and Space Grotesk.
 
-## Weights In Use
+## Scale on the site
 
-| Weight | Used for |
-|---|---|
-| 300 | Body/description copy, sub-labels, footnotes — anything meant to sit quietly |
-| 700 | Names, node labels, badge text, author name |
-| 800 | Title lines (the big headline text on a header image) |
+| Style | Size | Notes |
+|---|---|---|
+| Display (home headline) | 2.15rem to 3.75rem, fluid | Newsreader 500, line height 1.07, tracking -0.02em |
+| Title 1 | 2rem to 2.875rem | Page titles |
+| Title 2 | 1.55rem to 1.94rem | Section and card titles |
+| Title 3 | 1.3rem | Row titles |
+| Body | 16px, line height 1.6 | Plex Sans 400 |
+| Reading text in articles | 1.15rem, line height 1.7 | Newsreader, never wider than about 60 characters per line |
+| Meta | 0.85rem | Plain case, Ink 3 |
 
-Avoid weights outside this set (no 100/200/900) — they don't appear in the
-embedded subset and will fall back unpredictably.
+## Scale on assets
 
-## Scale (header/1200×630 canvas)
-
-| Element | Size | Weight | Notes |
+| Element | Size | Font | Notes |
 |---|---|---|---|
-| Title (both lines) | 47px | 800 | letter-spacing -1px, line-height ~1.18 |
-| Stylized name mark | 20px | 700 | letter-spacing 0.5px |
-| Category tag (top bar) | 11px | 700 | uppercase, letter-spacing 1.5px |
-| Pill badge | 11px | 700 | uppercase, letter-spacing 1.5px |
-| Description line | 14.5px | 300 | line-height 1.7, max-width ~640px so it wraps to 2 lines |
-| Author name (footer) | 14px | 700 | |
-| Author role (footer) | 11.5px | 400–300 | |
-| Footer right meta | 11px | 400 | uppercase-ish tracking for the "DEVWEEKENDS · ..." line |
-| Avatar initials | 15px | 800 | centered in circle |
+| Banner title (1200 by 630) | 60px | Newsreader 500 | Line height 1.08, tracking -1.2px, two lines at most |
+| Wide banner title (1584 by 396) | 50 to 54px | Newsreader 500 | Centred |
+| Subtitle | 20 to 22px | Plex Sans 400 | Ink 2, one line that names the real tension |
+| Brand and category lines | 14px | Plex Sans 400 to 500 | Ink 3, plain case |
+| Chips | 14px | Plex Sans 600 | |
 
-## Scale (diagram/illustration canvas, wider format)
+## Rules
 
-| Element | Size | Weight | Notes |
-|---|---|---|---|
-| Node label | 15–17px | 700 | centered or left-aligned depending on layout |
-| Node sub-description | 10.5–13px | 300 | muted color, tight line-height |
-| Caption (top of illustration) | 15px | 700 | uppercase, primary color |
-| Sub-caption | 12.5px | 300 | muted gray |
-
-## General Rules
-
-- Titles are always two lines: line 1 in heading white, line 2 in primary
-  green. Keep each line under ~40 characters so it doesn't wrap at 47px.
-- Never use em dashes in on-image text — rewrite the sentence instead.
-- Uppercase + letter-spacing is reserved for labels/tags/badges, never for
-  full sentences or titles.
-- Letter-spacing on the title is slightly negative (-1px); every other
-  uppercase label uses positive tracking (1–2px). Don't mix these up.
+- No spaced capital labels. A category is plain text in the corner, not a label stacked above the title.
+- Headings use `text-wrap: balance` on the site so the last line is never one word.
+- Keep reading lines under about 80 characters.
+- Body text never goes below 14px on an asset or 16px on the site. Functional text never goes below 11px.
+- No em dashes in any text on an image. Rewrite the sentence.

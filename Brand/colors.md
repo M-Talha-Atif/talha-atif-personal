@@ -1,50 +1,47 @@
 # Colors
 
-## Core Palette
+These match the portfolio theme in `Portfolio/my-portfolio/src/app/globals.css`. If the site changes, change this file in
+the same sitting. Light is the default. Dark is a switch on the site and is used for assets only when the platform is dark.
 
-| Token | Hex | Role |
-|---|---|---|
-| Primary | `#CFFFDC` | Accent, highlighted borders, second title line, category tag icon color, badge dot, highlighted node border/text |
-| Background | `#0B0B0D` | Base canvas background |
-| Body text | `#CFCFCF` | Description copy, sub-text, secondary paragraphs |
+## One accent
 
-These three are the ones to reach for first. Everything below exists to
-support them — structure, hierarchy, and states — and should stay muted so
-the primary green keeps its impact.
+The site has one colour of its own, a deep green. Everything else is paper, ink and grey rules.
 
-## Supporting Palette
+| Token | Light | Dark | Role |
+|---|---|---|---|
+| Accent | `#1d6b4f` | `#cfffdc` | Primary buttons, links, the big numbers, the one highlighted item in a diagram |
+| Accent tint | `#e3efe8` | `#132a20` | Soft background for a highlighted box or a chip |
+| Accent rule | `#9cc2b1` | `#3f6b57` | Border of a tinted box, secondary parts of an illustration |
 
-| Token | Hex | Role |
-|---|---|---|
-| Heading white | `#F2F2F2` | Titles, names, node labels — primary readable white (not pure #FFFFFF) |
-| Muted label | `#6B6B70` | Small caps labels, top-right tag text when not white, secondary meta |
-| Faint label | `#4E4E52` / `#8A8A8E` | Lowest-emphasis text — handles, footnotes, sub-descriptions |
-| Frame border | `#232326` | Outer 1px hairline frame |
-| Card background | `#17171A` | Node/box background |
-| Card border (default) | `#2A2A2E` | Node/box border when not highlighted |
-| Card border (highlight) | `#CFFFDC` | Node/box border for the emphasized step (primary) |
-| Connector line | `#3A3A3E` | Arrows and connecting lines between blocks |
+White text on the light accent is 6.4 to 1. Dark paper text on the dark accent is 17 to 1.
 
-## Situational / Illustrative Colors
+## Surfaces and text
 
-Used only in illustrative or "funny" images — never in the core template
-chrome (header, name, tag, badge).
+| Token | Light | Dark | Role |
+|---|---|---|---|
+| Paper | `#ffffff` | `#0f1012` | Page and canvas background |
+| Sheet | `#f7f7f6` | `#17191c` | Cards, boxes, inputs |
+| Ink | `#16181b` | `#eceae4` | Titles and body text |
+| Ink 2 | `#3e434a` | `#bdc1c7` | Descriptions and secondary text |
+| Ink 3 | `#656a71` | `#8d929a` | Meta lines, captions, the lowest emphasis that still passes contrast |
+| Rule | `#e3e3e1` | `#2a2c30` | Hairlines and outer frames |
+| Rule 2 | `#cdcdca` | `#3a3d42` | Borders of cards and controls |
 
-| Token | Hex | Role |
-|---|---|---|
-| Warning red (dashed box) | `#5A2A2A` border / `#C77` text | Expired/failed state, e.g. an expired cache box |
-| Warning glow | `rgba(255,80,80,0.12)` | Soft box-shadow around an "under load" element |
+## Status colours
 
-## Usage Rules
+Used only where a state needs one, such as a failed step in a diagram or a design goal label. Never as decoration.
 
-- Background is always `#0B0B0D` — never pure black, never a gradient.
-- Primary `#CFFFDC` is reserved for: the second line of a title, the one
-  highlighted node/border in a diagram, category badge dots/accents, and the
-  brand name's last word in the stylized mark. Don't use it for large filled
-  areas — it's an accent, not a fill.
-- Body copy is always `#CFCFCF`, never pure white — pure white (`#F2F2F2`) is
-  reserved for headings, names, and labels that need to read as "primary
-  content" rather than supporting text.
-- Don't introduce new hues into the core template. If an illustration needs a
-  extra color (like the red "expired" state above), keep it desaturated and
-  low-opacity so it doesn't compete with the green.
+| Token | Light | Dark | Role |
+|---|---|---|---|
+| Amber | `#96480f` | `#e8b48c` | Goal, trade-off and warning labels. Tint `#f6e9de`, rule `#ddb79c` |
+| Red | `#a33a2f` | `#f2a093` | A failed or slow step |
+
+## Rules
+
+- Background is always Paper. No gradients, no glow, no dot grid, no blurred blobs.
+- Do not use Tailwind or brand stock colours (for example `#3b82f6`, `#ef4444`, `#4285f4`). Use the tokens above.
+- Accent is for emphasis, not for large filled areas. A filled accent shape is fine for a single illustration.
+- Secondary text uses Ink 2 or Ink 3. Never lower the opacity of a text colour, because it breaks contrast.
+- Text and background must pass 4.5 to 1. Large text must pass 3 to 1.
+- Old palette, retired on 2026-12-11: near black `#0b0b0d`, mint `#cfffdc` as the main accent, and the blue to purple
+  gradient `#7dd3fc` to `#c4b5fd`. Mint now appears only as the accent on the site's dark theme.
